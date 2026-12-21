@@ -1,0 +1,382 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --color-maroon-950: #1e0b0d;
+  --color-maroon-900: #2b0f12;
+  --color-maroon-800: #3a1215;
+  --color-maroon-700: #4a181c;
+  --color-maroon-600: #632227;
+  --color-gold-400: #ecc365;
+  --color-gold-500: #e6b54a;
+  --color-gold-600: #c9972e;
+  --color-ivory-50: #faf8f8;
+  --color-ivory-100: #f6f3f3;
+  --color-ivory-200: #eae2e3;
+  --color-ivory-300: #dacfd0;
+  --color-ink-900: #2a1b1d;
+  --color-ink-700: #4d3b3e;
+  --color-ink-500: #6b5a5d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: var(--font-sans);
+    background-color: #f6f3f3;
+    color: #2a1b1d;
+  }
+
+  html.dark {
+    background-color: #140d0e;
+    color: #f0e8e8;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e6b54a;
+    outline-offset: 3px;
+  }
+}
+
+.blade-edge-gold {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.25rem), 0 100%);
+}
+
+.blade-edge-maroon {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.75rem), 0 calc(100% - 0.5rem));
+}
+
+@media (max-width: 640px) {
+  .blade-edge-gold {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2rem), 0 100%);
+  }
+
+  .blade-edge-maroon {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.35rem), 0 calc(100% - 0.35rem));
+  }
+}
+
+.blade-top-section {
+  clip-path: polygon(0 2rem, 100% 0, 100% 100%, 0 100%);
+}
+
+@media (max-width: 640px) {
+  .blade-top-section {
+    clip-path: polygon(0 1.25rem, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* Professional editorial motion primitives */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroCardIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes subtleGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes cardFilterIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: heroRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-card-in {
+  opacity: 0;
+  animation: heroCardIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 44s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-subtle-glow {
+  animation: subtleGlow 6s ease-in-out infinite;
+}
+
+.animate-card-in {
+  animation: cardFilterIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-panel-in {
+  animation: panelFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal states */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item[data-reveal-variant='fade'] {
+  transform: translate3d(0, 8px, 0);
+}
+
+.reveal-item[data-reveal-variant='curtain'] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.99);
+  clip-path: inset(6% 0 0 0);
+}
+
+.reveal-item[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+/* Dignified metallic sheen sweep on primary CTAs */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after,
+.btn-sheen:focus-visible::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* Hairline border accent on editorial frames */
+.editorial-frame {
+  position: relative;
+}
+
+.editorial-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, #e6b54a 20px, transparent 20px) top left / 20px 2px no-repeat,
+    linear-gradient(to bottom, #e6b54a 20px, transparent 20px) top left / 2px 20px no-repeat,
+    linear-gradient(to left, #e6b54a 20px, transparent 20px) bottom right / 20px 2px no-repeat,
+    linear-gradient(to top, #e6b54a 20px, transparent 20px) bottom right / 2px 20px no-repeat;
+  opacity: 0.78;
+  transition: opacity 0.35s ease;
+}
+
+.editorial-frame:hover::before {
+  opacity: 1;
+}
+
+/* Hairline top sweep on interactive cards */
+.card-accent {
+  position: relative;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-accent::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #4a181c, #e6b54a);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .card-accent::before {
+  background: linear-gradient(90deg, #c9972e, #ecc365);
+}
+
+.card-accent:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 14px 30px -18px rgba(42, 27, 29, 0.24);
+}
+
+html.dark .card-accent:hover {
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.65);
+}
+
+.card-accent:hover::before {
+  transform: scaleX(1);
+}
+
+/* Animated rule draw-in for process steps */
+.step-rule {
+  position: relative;
+}
+
+.step-rule::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #4a181c 0%, #e6b54a 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+html.dark .step-rule::after {
+  background: linear-gradient(90deg, #e6b54a 0%, #ecc365 100%);
+}
+
+.reveal-item[data-visible='true'] .step-rule::after,
+.step-rule[data-visible='true']::after {
+  transform: scaleX(1);
+}
+
+/* Smooth accordion panel using CSS grid */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}

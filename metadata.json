@@ -1,0 +1,6 @@
+{
+  "name": "Sharp Systems & Services",
+  "description": "Computer sales, laptop repairs, upgrades, Epson printers, and office IT setups in Ganesh Nagar, Nashik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
