@@ -4,13 +4,14 @@
  */
 
 import { useEffect, useState } from 'react';
-import { EpsonSection } from './components/EpsonSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { IndustriesSection } from './components/IndustriesSection';
 import { Navbar } from './components/Navbar';
 import { ProcessSection } from './components/ProcessSection';
 import { ServicesSection } from './components/ServicesSection';
+import { StructuredData } from './components/StructuredData';
 import { VisitSection } from './components/VisitSection';
 
 const THEME_STORAGE_KEY = 'sharp-systems-theme';
@@ -45,11 +46,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-ivory-100 text-ink-900 transition-colors dark:bg-[#140d0e] dark:text-[#f0e8e8]">
+      <StructuredData />
       <Navbar />
       <main>
         <HeroSection />
         <ServicesSection />
-        <EpsonSection />
+        <IndustriesSection />
         <ProcessSection />
         <FaqSection />
         <VisitSection />

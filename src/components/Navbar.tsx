@@ -1,13 +1,13 @@
-import { Menu, Phone, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { BUSINESS_INFO } from '../data/business';
 import { ScrollProgress } from './MotionPrimitives';
 
 const NAV_LINKS = [
   { href: '#services', id: 'services', label: 'Services' },
-  { href: '#epson', id: 'epson', label: 'Epson Partner' },
+  { href: '#industries', id: 'industries', label: 'Industries' },
   { href: '#process', id: 'process', label: 'Process' },
-  { href: '#visit', id: 'visit', label: 'Visit Shop' },
+  { href: '#visit', id: 'visit', label: 'Contact' },
 ] as const;
 
 export function Navbar() {
@@ -108,11 +108,10 @@ export function Navbar() {
 
         <div className="flex shrink-0 items-center gap-3">
           <a
-            href={BUSINESS_INFO.phoneHref}
+            href="#visit"
             className="btn-sheen hidden shrink-0 items-center gap-2 whitespace-nowrap bg-gold-500 px-4 py-2 text-sm font-semibold text-maroon-800 transition-colors hover:bg-gold-400 sm:inline-flex"
           >
-            <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="tabular-nums">{BUSINESS_INFO.phoneShort}</span>
+            Get a quote
           </a>
 
           <button
@@ -146,12 +145,11 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href={BUSINESS_INFO.phoneHref}
+              href="#visit"
               onClick={() => setMenuOpen(false)}
               className="btn-sheen mt-3 inline-flex min-h-11 items-center justify-center gap-2 bg-gold-500 px-4 py-2.5 text-sm font-semibold text-maroon-800 transition-colors hover:bg-gold-400"
             >
-              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span className="tabular-nums">Call {BUSINESS_INFO.phoneDisplay}</span>
+              Get a quote
             </a>
           </div>
         </nav>

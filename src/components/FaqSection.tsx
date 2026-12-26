@@ -19,13 +19,13 @@ export function FaqSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <Reveal className="lg:col-span-4">
             <p className="text-sm font-semibold text-maroon-700 dark:text-gold-400">
-              Before you visit
+              Before you enquire
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl dark:text-ivory-100">
               Common questions
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-700 dark:text-[#c8b7b9]">
-              Quick answers about calling ahead, laptop upgrades, Epson printers, and bringing devices in for repair.
+              Answers for IT managers, plant heads and business owners planning a new setup or an upgrade.
             </p>
           </Reveal>
 

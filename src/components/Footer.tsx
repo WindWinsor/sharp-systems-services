@@ -34,8 +34,8 @@ export function Footer({ isDark, onToggleTheme }: FooterProps) {
             <a href="#services" className="hover:text-maroon-700 dark:hover:text-gold-400">
               Services
             </a>
-            <a href="#epson" className="hover:text-maroon-700 dark:hover:text-gold-400">
-              Epson Partner
+            <a href="#industries" className="hover:text-maroon-700 dark:hover:text-gold-400">
+              Industries
             </a>
             <a href="#process" className="hover:text-maroon-700 dark:hover:text-gold-400">
               Process
@@ -44,20 +44,14 @@ export function Footer({ isDark, onToggleTheme }: FooterProps) {
               FAQ
             </a>
             <a href="#visit" className="hover:text-maroon-700 dark:hover:text-gold-400">
-              Visit
+              Contact
             </a>
           </nav>
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-ivory-200 pt-6 text-sm sm:flex-row sm:items-center dark:border-[#322224]">
           <p className="text-ink-500 dark:text-[#b5a2a4]">
-            © 2026 {BUSINESS_INFO.name}, Nashik · {BUSINESS_INFO.partnerTitle} ·{' '}
-            <a
-              href={BUSINESS_INFO.phoneHref}
-              className="font-semibold tabular-nums text-ink-900 hover:text-maroon-700 dark:text-ivory-100 dark:hover:text-gold-400"
-            >
-              {BUSINESS_INFO.phoneDisplay}
-            </a>
+            © 2026 {BUSINESS_INFO.name}, Nashik · {BUSINESS_INFO.tagline}
           </p>
 
           <button

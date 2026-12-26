@@ -1,15 +1,25 @@
-export type ServiceCategory = 'all' | 'sales' | 'repairs' | 'printers' | 'office' | 'web';
+export type ServiceCategoryId =
+  | 'networking'
+  | 'hardware'
+  | 'storage'
+  | 'it-security'
+  | 'surveillance'
+  | 'web-development';
 
 export interface ServiceItem {
   id: string;
-  number: string;
   title: string;
-  category: Exclude<ServiceCategory, 'all'>;
-  categoryLabel: string;
-  summary: string;
-  details: string[];
+  description: string;
+  points: string[];
+}
+
+export interface ServiceCategory {
+  id: ServiceCategoryId;
+  label: string;
+  title: string;
+  intro: string;
   whatsappMessage: string;
-  featured?: boolean;
+  services: ServiceItem[];
 }
 
 export interface ProcessStep {
@@ -28,15 +38,15 @@ export const BUSINESS_INFO = {
   name: 'Sharp Systems & Services',
   shortName: 'Sharp Systems',
   proprietor: 'Mr. Vinod',
-  established: '2017',
-  partnerTitle: 'Epson Certified Channel Partner',
+  established: '2009',
+  tagline: 'IT infrastructure for business and industry',
   ratingSummary: '5.0 / 5 on Justdial',
   phoneDisplay: '+91 98901 60087',
   phoneShort: '98901 60087',
   phoneHref: 'tel:+919890160087',
   whatsappNumber: '919890160087',
-  openingTime: 'Opens at 9:00 AM',
-  hoursNote: 'Call ahead to confirm evening closing time, stock availability, or Sunday hours.',
+  openingTime: 'Opens at 10:00 AM',
+  hoursNote: 'Please call ahead to arrange a meeting or to confirm evening and Sunday hours.',
   addressLine1: 'Plot No. 4, Indrayani, Ganesh Nagar',
   addressLine2: 'Mumbai-Agra Highway, opposite Bal Bharti',
   addressLine3: 'Rajiv Nagar, Nashik, Maharashtra 422009',
@@ -54,208 +64,372 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export const SERVICE_FILTERS: { id: ServiceCategory; label: string }[] = [
-  { id: 'all', label: 'All Services' },
-  { id: 'sales', label: 'Computers & Parts' },
-  { id: 'repairs', label: 'Repairs & Upgrades' },
-  { id: 'printers', label: 'Epson Printers' },
-  { id: 'office', label: 'Shop & Office IT' },
-  { id: 'web', label: 'Web Design' },
+export const SERVICE_CATEGORIES: ServiceCategory[] = [
+  {
+    id: 'networking',
+    label: 'Networking',
+    title: 'Business networking',
+    intro:
+      'Wired, fiber and wireless networks for offices, factories and warehouses, planned around your building, your users and the machines that need to stay connected.',
+    whatsappMessage:
+      'Hello Sharp Systems & Services, we need a networking solution for our organisation. Please contact us to discuss the requirement.',
+    services: [
+      {
+        id: 'high-speed-network',
+        title: 'High-speed network',
+        description:
+          'Switching and routing sized for your real traffic, so ERP, file sharing, video calls and CCTV can share one network without slowing each other down.',
+        points: [
+          'Gigabit and 10-gigabit LAN design',
+          'Managed switches and routers',
+          'VLANs to separate departments and devices',
+        ],
+      },
+      {
+        id: 'structured-network',
+        title: 'Structured network cabling',
+        description:
+          'Orderly, labelled cabling for data, voice and cameras. Faults are quicker to trace, and new desks or machines can be added without rewiring the site.',
+        points: [
+          'Cat6 and Cat6A copper cabling',
+          'Patch panels, I/O points and cable routing',
+          'Labelled and tested network points',
+        ],
+      },
+      {
+        id: 'fiber-network',
+        title: 'Fiber network',
+        description:
+          'Optical fiber links between buildings, floors and production sheds, where distances are too long for copper or heavy machinery causes electrical interference.',
+        points: [
+          'Single-mode and multi-mode fiber',
+          'Building-to-building backbone links',
+          'Splicing, termination and link testing',
+        ],
+      },
+      {
+        id: 'wireless-network',
+        title: 'Wireless network',
+        description:
+          'Business Wi-Fi with access points placed for even coverage across offices, shop floors and stores, and guest access kept apart from company systems.',
+        points: [
+          'Indoor and outdoor access points',
+          'Coverage planning for large areas',
+          'Separate staff and guest networks',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'hardware',
+    label: 'Computer hardware',
+    title: 'Computer hardware',
+    intro:
+      'Servers and computers specified for the work they will do, from billing desks to CAD stations, supplied and set up for your team.',
+    whatsappMessage:
+      'Hello Sharp Systems & Services, we need a quotation for servers or computers for our organisation.',
+    services: [
+      {
+        id: 'servers',
+        title: 'Rack and tower servers',
+        description:
+          'Servers for ERP, databases, file sharing and virtual machines. Choose rack models for a server room, or tower models for offices without one.',
+        points: [
+          'Processor, memory and RAID sizing',
+          'Redundant power and storage options',
+          'Operating system and role configuration',
+        ],
+      },
+      {
+        id: 'workstations',
+        title: 'Workstations',
+        description:
+          'High-performance machines for engineering, design and production teams running CAD, CAM, 3D modelling, simulation or rendering software.',
+        points: [
+          'Professional graphics card options',
+          'High-memory, multi-core configurations',
+          'Matched to your software requirements',
+        ],
+      },
+      {
+        id: 'desktops',
+        title: 'Business desktops',
+        description:
+          'Dependable desktop PCs for accounts, administration, dispatch and shop-floor data entry, with matching configurations that are easier to maintain.',
+        points: [
+          'Single units or bulk orders',
+          'Monitors, peripherals and UPS',
+          'Set up for your users and network',
+        ],
+      },
+      {
+        id: 'laptops',
+        title: 'Business laptops',
+        description:
+          'Laptops for managers, sales teams and hybrid staff, selected for battery life, durability and the security features your organisation needs.',
+        points: [
+          'Business-class configurations',
+          'Docking stations and accessories',
+          'Ready for domain and device management',
+        ],
+      },
+      {
+        id: 'mobile-workstations',
+        title: 'Mobile workstations',
+        description:
+          'Workstation-grade performance in a portable form for engineers and designers who take large drawings and 3D models to client sites or the shop floor.',
+        points: [
+          'Dedicated professional graphics',
+          'High-resolution display options',
+          'Suited to CAD, BIM and 3D work',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'storage',
+    label: 'Storage & backup',
+    title: 'Storage and backup',
+    intro:
+      'Keep drawings, accounts and production records in one controlled place, with copies you can restore when a disk fails or a file is lost.',
+    whatsappMessage:
+      'Hello Sharp Systems & Services, we would like to discuss NAS storage or a backup solution for our business data.',
+    services: [
+      {
+        id: 'nas-storage',
+        title: 'NAS storage',
+        description:
+          'Central network storage that gives every department shared folders with the right permissions, instead of files scattered across individual PCs.',
+        points: [
+          'RAID protection against disk failure',
+          'User and department access control',
+          'Capacity that can grow with your data',
+        ],
+      },
+      {
+        id: 'backup-solutions',
+        title: 'Backup solutions',
+        description:
+          'Scheduled backups for servers, computers and shared data, planned around how much work you can afford to lose and how quickly you need to be running again.',
+        points: [
+          'Automatic server and PC backups',
+          'Local, off-site and cloud copies',
+          'Restore checks and ransomware recovery planning',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'it-security',
+    label: 'IT security',
+    title: 'IT security',
+    intro:
+      'Layered protection for your network, computers, mobile devices and company data, managed centrally rather than machine by machine.',
+    whatsappMessage:
+      'Hello Sharp Systems & Services, we want to improve IT security in our organisation. Please contact us to discuss.',
+    services: [
+      {
+        id: 'firewalls',
+        title: 'Firewalls',
+        description:
+          'A business firewall controls what enters and leaves your network, blocks known threats and gives remote staff and branch offices a secure way to connect.',
+        points: [
+          'Firewall selection and rule setup',
+          'VPN for branches and remote users',
+          'Web, application and intrusion filtering',
+        ],
+      },
+      {
+        id: 'dlp-mdm',
+        title: 'DLP and MDM',
+        description:
+          'Data Loss Prevention helps stop confidential files leaving by USB, email or upload. Mobile Device Management applies company policy to phones, tablets and laptops.',
+        points: [
+          'USB, email and upload controls',
+          'Device enrolment and app policies',
+          'Remote lock and wipe for lost devices',
+        ],
+      },
+      {
+        id: 'endpoint-security',
+        title: 'Endpoint security and antivirus',
+        description:
+          'Endpoint protection (EPS) defends every PC, laptop and server against viruses, ransomware and malicious websites, with one console to see and manage them all.',
+        points: [
+          'Centrally managed antivirus',
+          'Ransomware and web protection',
+          'Licensing, deployment and renewals',
+        ],
+      },
+      {
+        id: 'domain-server',
+        title: 'Domain server',
+        description:
+          'One central system for user logins, passwords and permissions, so you decide who can access which computers and folders and can remove access when someone leaves.',
+        points: [
+          'Active Directory setup',
+          'Group policies and password rules',
+          'Central user and access management',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'surveillance',
+    label: 'CCTV & security',
+    title: 'CCTV, racks and security systems',
+    intro:
+      'Physical security and equipment housing for plants, warehouses and offices, installed as part of the same network plan.',
+    whatsappMessage:
+      'Hello Sharp Systems & Services, we need CCTV, a network rack or a security system for our premises.',
+    services: [
+      {
+        id: 'cctv-network',
+        title: 'CCTV network',
+        description:
+          'IP camera systems covering gates, production areas, stores and offices, with recording capacity planned for the number of days you need to keep footage.',
+        points: [
+          'Indoor, outdoor and night-vision cameras',
+          'NVR recording and storage planning',
+          'Live viewing on PC and mobile',
+        ],
+      },
+      {
+        id: 'network-rack',
+        title: 'Network rack',
+        description:
+          'Wall-mounted and floor-standing racks that keep switches, servers and patch panels secure, ventilated and easy to service.',
+        points: [
+          'Rack sizing, supply and installation',
+          'Cable management and labelling',
+          'Power distribution and cooling fans',
+        ],
+      },
+      {
+        id: 'security-systems',
+        title: 'Security systems',
+        description:
+          'Electronic security that controls and records who enters your premises, and works alongside your cameras to protect people, stock and equipment.',
+        points: [
+          'Card and biometric access control',
+          'Time and attendance devices',
+          'Intrusion alarms and sensors',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'web-development',
+    label: 'Web development',
+    title: 'Web development for business',
+    intro:
+      'A professional website helps buyers and procurement teams find you, understand what you make and send an enquiry.',
+    whatsappMessage:
+      'Hello Sharp Systems & Services, we would like to discuss a website for our business.',
+    services: [
+      {
+        id: 'business-websites',
+        title: 'Business website development',
+        description:
+          'Fast, mobile-friendly company websites for manufacturers, suppliers and service firms, with clear pages for your products, capabilities and contact details.',
+        points: [
+          'Company, product and catalogue websites',
+          'Search-friendly page structure and content',
+          'Enquiry forms, WhatsApp and Google Maps',
+          'Domain, hosting and ongoing updates',
+        ],
+      },
+    ],
+  },
 ];
 
-export const SERVICES: ServiceItem[] = [
+export const INDUSTRY_NEEDS = [
   {
-    id: 'laptops-desktops',
-    number: '01',
-    title: 'New laptops and desktops',
-    category: 'sales',
-    categoryLabel: 'Sales',
-    summary:
-      'Systems matched to how you actually work — home study, daily accounting, office work, or design. Tell us your budget and we will recommend configurations that fit without unnecessary extras.',
-    details: [
-      'Home, student, and business laptops',
-      'Branded and assembled desktop PCs',
-      'Monitors, keyboards, mice, and UPS systems',
-    ],
-    whatsappMessage:
-      'Hello Sharp Systems & Services, I am looking for a new laptop or desktop. Could you help suggest options for my budget?',
-    featured: true,
+    title: 'Manufacturing plants',
+    description:
+      'Fiber between sheds, reliable shop-floor connectivity, CAD workstations and cameras on gates and production lines.',
   },
   {
-    id: 'repairs-servicing',
-    number: '02',
-    title: 'Repairs and servicing',
-    category: 'repairs',
-    categoryLabel: 'Repairs',
-    summary:
-      'Slow startup, overheating fan, sudden shutdowns, hinge damage, or a blank display — bring the system in for honest diagnosis and practical repair options before replacing the machine.',
-    details: [
-      'Power, charging, and motherboard troubleshooting',
-      'Screen, keyboard, and laptop battery replacement',
-      'Thermal cleaning, OS re-installation, and servicing',
-    ],
-    whatsappMessage:
-      'Hello Sharp Systems & Services, I need repair or servicing for my computer/laptop.',
-    featured: true,
+    title: 'Warehouses and logistics',
+    description:
+      'Wide-area Wi-Fi for scanners and tablets, CCTV over loading bays and controlled entry to stores.',
   },
   {
-    id: 'upgrades-parts',
-    number: '03',
-    title: 'Hardware upgrades and genuine parts',
-    category: 'repairs',
-    categoryLabel: 'Upgrades',
-    summary:
-      'Give a sluggish laptop or desktop years of extra life with a fast SSD, additional RAM, or a healthy replacement battery for popular models.',
-    details: [
-      'SATA and NVMe SSD speed upgrades',
-      'Desktop and laptop RAM expansion',
-      'Replacement batteries, chargers, and motherboards',
-    ],
-    whatsappMessage:
-      'Hello Sharp Systems & Services, I want to check availability and pricing for a laptop/desktop upgrade or spare part.',
-  },
-  {
-    id: 'epson-printers',
-    number: '04',
-    title: 'Epson printers and ink supplies',
-    category: 'printers',
-    categoryLabel: 'Printers',
-    summary:
-      'As an Epson Certified Channel Partner in Nashik, we supply EcoTank ink-tank printers, printing solutions, and consumables suited for homes, schools, clinics, and commercial desks.',
-    details: [
-      'Epson EcoTank printer selection & setup',
-      'Original Epson ink bottles and consumables',
-      'Driver installation and print troubleshooting',
-    ],
-    whatsappMessage:
-      'Hello Sharp Systems & Services, I would like to enquire about Epson printers or original ink supplies.',
-  },
-  {
-    id: 'office-setups',
-    number: '05',
-    title: 'Setups for shops and offices',
-    category: 'office',
-    categoryLabel: 'Business IT',
-    summary:
-      'Setting up a billing counter, clinic desk, classroom, or small office in Nashik? We supply the hardware, configure software and printers, and hand over machines ready to use on day one.',
-    details: [
-      'Multi-PC workstation and billing desk supply',
-      'Shared printer and local network configuration',
-      'Ongoing hardware support and parts sourcing',
-    ],
-    whatsappMessage:
-      'Hello Sharp Systems & Services, I need computers or printers set up for my shop/office in Nashik.',
-  },
-  {
-    id: 'web-designing',
-    number: '06',
-    title: 'Web designing for local businesses',
-    category: 'web',
-    categoryLabel: 'Web Design',
-    summary:
-      'Clean, fast, mobile-ready websites for Nashik shops, clinics, coaching classes, professionals, and growing businesses — built to look trustworthy and turn visitors into calls or WhatsApp enquiries.',
-    details: [
-      'Responsive business websites, portfolios & landing pages',
-      'WhatsApp enquiry, click-to-call & Google Maps integration',
-      'Domain, hosting setup & straightforward ongoing updates',
-    ],
-    whatsappMessage:
-      'Hello Sharp Systems & Services, I would like to enquire about web designing for my business.',
+    title: 'Corporate and branch offices',
+    description:
+      'Structured cabling, domain logins, business laptops, firewalls and secure links between locations.',
   },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
-    title: 'Call or walk in',
+    title: 'Share your requirement',
     description:
-      'Call or message on WhatsApp to check part availability, or bring your laptop, desktop, or printer to our Ganesh Nagar shop opposite Bal Bharti.',
+      'Call, message on WhatsApp or send the enquiry form. Tell us about your site, the number of users and what you want to add or improve.',
   },
   {
     number: '02',
-    title: 'Plain-language diagnosis',
+    title: 'Assessment and quotation',
     description:
-      'We inspect the issue carefully, explain whether a repair or upgrade makes financial sense, and confirm the expected cost before starting work.',
+      'We review your existing setup and site conditions, recommend a suitable solution and confirm the scope and cost before any work starts.',
   },
   {
     number: '03',
-    title: 'Service, test, and handover',
+    title: 'Installation and handover',
     description:
-      'Work is completed with suitable parts, basic stability and display checks are run, and your system is handed back ready for daily work.',
-  },
-];
-
-export const EPSON_HIGHLIGHTS = [
-  {
-    title: 'Authorized Epson EcoTank range',
-    description:
-      'Low cost-per-page ink-tank printers recommended for home study, coaching classes, billing counters, and small offices.',
-  },
-  {
-    title: 'Genuine ink and consumables',
-    description:
-      'Keep printheads healthy and print quality crisp by sourcing compatible original Epson ink bottles directly from a certified partner.',
-  },
-  {
-    title: 'Installation and everyday help',
-    description:
-      'USB and Wi-Fi printer configuration, driver setup on Windows laptops and desktops, and straightforward guidance on routine care.',
+      'Equipment is installed, configured and tested on your premises, then handed over with a walkthrough for the people who will use it.',
   },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: 'call-before-visit',
-    question: 'Should I call or WhatsApp before visiting the shop?',
+    id: 'organisations-served',
+    question: 'What kind of organisations do you work with?',
     answer:
-      'Calling or sending a quick WhatsApp message with your laptop model or part name helps us confirm stock and pricing immediately, saving you a trip across Nashik. Walk-ins are also welcome starting at 9:00 AM.',
+      'We provide IT infrastructure for industrial companies, manufacturers, warehouses, corporate offices and growing businesses in and around Nashik, including the Satpur and Ambad industrial areas.',
   },
   {
-    id: 'brands-repaired',
-    question: 'Which laptop and desktop issues can you look at?',
+    id: 'complete-setup',
+    question: 'Can you set up the complete IT infrastructure for a new office or factory?',
     answer:
-      'We inspect common hardware and software problems across mainstream laptop and desktop brands — including slow performance, blank displays, dead batteries, faulty keyboards, charging issues, noisy fans, and motherboard replacements.',
+      'Yes. We can cover cabling, network racks, switches, Wi-Fi, servers, computers, storage, firewalls, endpoint security and CCTV as one project, so everything is planned to work together.',
   },
   {
-    id: 'ssd-upgrade',
-    question: 'My older laptop is very slow. Will an SSD or RAM upgrade help?',
+    id: 'fiber-or-copper',
+    question: 'Do we need a fiber network or is copper cabling enough?',
     answer:
-      'In most cases, moving from a mechanical hard drive to an SSD and increasing memory makes the biggest noticeable difference in boot speed and everyday responsiveness — often at a fraction of the cost of a new machine.',
+      'Copper Ethernet cabling suits most desks and devices within 100 metres of a switch. Fiber is the better choice for longer runs, links between buildings, and areas where heavy machinery causes electrical interference. Many industrial sites use both.',
   },
   {
-    id: 'epson-support',
-    question: 'What Epson products do you supply?',
+    id: 'dlp-mdm-difference',
+    question: 'What is the difference between DLP and MDM?',
     answer:
-      'Sharp Systems & Services is an Epson Certified Channel Partner. We supply Epson printers including EcoTank models, original ink supplies, and assist with setup and printing needs for both home users and Nashik businesses.',
+      'DLP (Data Loss Prevention) protects the data itself by controlling how confidential files can be copied, emailed or uploaded. MDM (Mobile Device Management) controls the devices, letting you enforce settings, manage apps and lock or wipe a lost phone or laptop.',
   },
   {
-    id: 'bring-for-repair',
-    question: 'What should I bring along when dropping off a device?',
+    id: 'nas-and-backup',
+    question: 'If we have NAS storage, do we still need a backup?',
     answer:
-      'For laptops, please bring the original charger adapter as well so power and battery issues can be tested accurately. If possible, back up any irreplaceable personal files beforehand and let us know any symptoms you noticed.',
+      'Yes. RAID in a NAS protects against a disk failure, but not against deleted files, ransomware, theft or fire. A separate backup, with at least one copy kept off-site, lets you recover from those situations.',
   },
   {
-    id: 'web-design-services',
-    question: 'Do you also design websites for shops and businesses?',
+    id: 'quotation-details',
+    question: 'What information do you need to prepare a quotation?',
     answer:
-      'Yes. In addition to computer sales, repairs, and Epson printers, we design clean, mobile-friendly websites for local businesses, clinics, professionals, and offices — complete with WhatsApp, phone, and Google Maps contact links plus help getting your domain live.',
+      'The site location, number of users or devices, approximate area to cover, and any equipment already in place. A floor plan helps for networking and CCTV. If you do not have all the details, contact us and we will work through them with you.',
   },
 ];
 
 export const INQUIRY_TYPES = [
-  'Buy a laptop or desktop',
-  'Repair or diagnostic',
-  'SSD / RAM / battery upgrade',
-  'Epson printer or ink',
-  'Shop or office IT setup',
-  'Web designing / business website',
-] as const;
+  ...SERVICE_CATEGORIES.map((category) => category.title),
+  'Complete IT setup for a new site',
+];
 
-export const DEVICE_TYPES = [
-  'Laptop',
-  'Desktop PC',
-  'Epson Printer',
-  'Multiple office systems',
-  'Website / Online presence',
+export const TEAM_SIZES = [
   'Not sure yet',
-] as const;
+  'Up to 10 users',
+  '11 to 50 users',
+  '51 to 200 users',
+  'More than 200 users',
+];

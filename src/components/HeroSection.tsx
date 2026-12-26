@@ -1,21 +1,21 @@
 import { ArrowDownRight, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { BUSINESS_INFO, buildWhatsAppUrl } from '../data/business';
+import { BUSINESS_INFO, SERVICE_CATEGORIES, buildWhatsAppUrl } from '../data/business';
 import { Reveal } from './MotionPrimitives';
 
 const QUICK_FACTS = [
   {
     label: 'Serving Nashik since',
-    value: '2017',
-    detail: 'Local computer sales & service',
+    value: '2009',
+    detail: 'Local IT supply and support',
   },
   {
-    label: 'Official partner',
-    value: 'Epson Certified',
-    detail: 'Channel partner for printers & ink',
+    label: 'Under one roof',
+    value: `${SERVICE_CATEGORIES.length} service areas`,
+    detail: 'From cabling to web development',
   },
   {
     label: 'Daily opening time',
-    value: 'Opens 9:00 AM',
+    value: 'Opens 10:00 AM',
     detail: 'Opposite Bal Bharti, Ganesh Nagar',
   },
   {
@@ -23,18 +23,18 @@ const QUICK_FACTS = [
     value: '5.0 / 5',
     detail: 'Rated on Justdial directory',
   },
-] as const;
+];
 
 export function HeroSection() {
   const generalWhatsApp = buildWhatsAppUrl(
-    'Hello Sharp Systems & Services, I have an enquiry about a computer, laptop, repair, Epson printer, or web designing.'
+    'Hello Sharp Systems & Services, we would like to discuss an IT requirement for our organisation.'
   );
 
   return (
     <section id="top" className="relative">
       <div className="blade-edge-gold bg-gold-500 pb-2">
         <div className="blade-edge-maroon relative overflow-hidden bg-maroon-700 text-ivory-50 dark:bg-maroon-900">
-          {/* Ambient Nano Banana studio photography backdrop */}
+          {/* Ambient photography backdrop */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             <img
               src="/assets/generated/hero-workshop.jpg"
@@ -54,23 +54,23 @@ export function HeroSection() {
                 >
                   <span>Ganesh Nagar, Nashik</span>
                   <span aria-hidden="true">·</span>
-                  <span>Est. 2017</span>
+                  <span>Est. 2009</span>
                   <span aria-hidden="true">·</span>
-                  <span>Epson Certified Channel Partner</span>
+                  <span>For business and industry</span>
                 </p>
 
                 <h1
                   className="hero-rise font-display max-w-xl text-balance text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
                   style={{ animationDelay: '140ms' }}
                 >
-                  Computers, repairs, and web design right here in Nashik
+                  IT infrastructure for industry in Nashik
                 </h1>
 
                 <p
                   className="hero-rise mt-6 max-w-xl text-lg leading-relaxed text-ivory-200/95"
                   style={{ animationDelay: '220ms' }}
                 >
-                  Laptops, desktops, spare parts, Epson EcoTank printers, dependable repairs, and web designing from our shop opposite Bal Bharti on the Mumbai-Agra Highway.
+                  We supply and set up networks, servers, computers, storage, IT security and CCTV for factories, warehouses and offices, and build business websites too.
                 </p>
 
                 <div
@@ -82,7 +82,7 @@ export function HeroSection() {
                     className="btn-sheen inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap bg-gold-500 px-6 py-3 text-base font-semibold text-maroon-800 transition-colors hover:bg-gold-400"
                   >
                     <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>Call the shop</span>
+                    <span>Call us</span>
                   </a>
 
                   <a
@@ -118,7 +118,7 @@ export function HeroSection() {
                   style={{ animationDelay: '220ms' }}
                 >
                   <div className="flex items-center justify-between border-b border-gold-500/20 pb-4 text-xs font-medium text-ivory-200/80">
-                    <span>Authorized &amp; local</span>
+                    <span>Nashik office</span>
                     <span className="tabular-nums text-gold-400">PIN 422009</span>
                   </div>
 
@@ -160,7 +160,7 @@ export function HeroSection() {
                     </div>
                     <div>
                       <p className="text-xs text-ivory-200/70">Opening time</p>
-                      <p className="mt-0.5 font-semibold tabular-nums text-gold-400">9:00 AM</p>
+                      <p className="mt-0.5 font-semibold tabular-nums text-gold-400">10:00 AM</p>
                     </div>
                   </div>
                 </div>

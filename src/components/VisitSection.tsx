@@ -1,26 +1,64 @@
 import { Check, Copy, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, type SyntheticEvent, useEffect, useRef, useState } from 'react';
 import {
   BUSINESS_INFO,
-  DEVICE_TYPES,
   INQUIRY_TYPES,
+  TEAM_SIZES,
   buildWhatsAppUrl,
 } from '../data/business';
+import {
+  type EnquiryErrors,
+  LIMITS,
+  checkForBot,
+  recordEnquiry,
+  validateEnquiry,
+} from '../lib/enquiry';
 import { Reveal } from './MotionPrimitives';
 
-interface FormErrors {
-  name?: string;
-  phone?: string;
-  details?: string;
+const FIELD_IDS: Record<keyof EnquiryErrors, string> = {
+  name: 'enquiry-name',
+  phone: 'enquiry-phone',
+  company: 'enquiry-company',
+  inquiryType: 'enquiry-type',
+  teamSize: 'enquiry-team-size',
+  details: 'enquiry-details',
+};
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  return message ? (
+    <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-maroon-700 dark:text-gold-400">
+      {message}
+    </p>
+  ) : null;
 }
 
 export function VisitSection() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [inquiryType, setInquiryType] = useState<string>(INQUIRY_TYPES[0]);
-  const [deviceType, setDeviceType] = useState<string>(DEVICE_TYPES[0]);
+  const [teamSize, setTeamSize] = useState<string>(TEAM_SIZES[0]);
+  const [company, setCompany] = useState('');
   const [details, setDetails] = useState('');
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] = useState<EnquiryErrors>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState('');
+  // The prerendered form must not submit before React takes over: a native submit
+  // would put the visitor's details in the page URL.
+  const [ready, setReady] = useState(false);
+  const firstInteractionAt = useRef<number | null>(null);
+
+  useEffect(() => setReady(true), []);
+
+  const noteInteraction = (event: SyntheticEvent) => {
+    if (event.nativeEvent.isTrusted) {
+      firstInteractionAt.current ??= Date.now();
+    }
+  };
+
+  const clearError = (field: keyof EnquiryErrors) => {
+    setErrors((current) => ({ ...current, [field]: undefined }));
+    setFormError(null);
+  };
   const [preparedMessage, setPreparedMessage] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<'address' | 'phone' | 'message' | null>(null);
 
@@ -39,35 +77,40 @@ export function VisitSection() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const nextErrors: FormErrors = {};
-    const trimmedName = name.trim();
-    const digitsOnly = phone.replace(/\D/g, '');
-    const trimmedDetails = details.trim();
-
-    if (trimmedName.length < 2) {
-      nextErrors.name = 'Please enter your name.';
-    }
-
-    if (digitsOnly.length < 10 || digitsOnly.length > 13) {
-      nextErrors.phone = 'Please enter a valid 10-digit phone number.';
-    }
-
-    if (trimmedDetails.length < 8) {
-      nextErrors.details = 'Add a brief note about the model, issue, or budget.';
-    }
-
+    const { errors: nextErrors, values } = validateEnquiry({
+      name,
+      company,
+      phone,
+      inquiryType,
+      teamSize,
+      details,
+    });
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
+    setFormError(null);
+
+    const firstInvalid = (Object.keys(FIELD_IDS) as (keyof EnquiryErrors)[]).find(
+      (field) => nextErrors[field]
+    );
+    if (firstInvalid) {
+      document.getElementById(FIELD_IDS[firstInvalid])?.focus();
       return;
     }
 
+    const botMessage = checkForBot({ honeypot, firstInteractionAt: firstInteractionAt.current });
+    if (botMessage) {
+      setFormError(botMessage);
+      return;
+    }
+    recordEnquiry();
+
     const message = [
       `Hello Sharp Systems & Services,`,
-      `Name: ${trimmedName}`,
-      `Phone: ${phone.trim()}`,
-      `Need: ${inquiryType}`,
-      `Device: ${deviceType}`,
-      `Details: ${trimmedDetails}`,
+      `Name: ${values.name}`,
+      ...(values.company ? [`Company: ${values.company}`] : []),
+      `Phone: ${values.phone}`,
+      `Need: ${values.inquiryType}`,
+      `Team size: ${values.teamSize}`,
+      `Details: ${values.details}`,
     ].join('\n');
 
     setPreparedMessage(message);
@@ -85,10 +128,10 @@ export function VisitSection() {
               Ganesh Nagar · Mumbai-Agra Highway
             </p>
             <h2 className="font-display mt-2 text-balance text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl dark:text-ivory-100">
-              Visit the shop
+              Talk to us about your project
             </h2>
             <p className="mt-3 text-base leading-relaxed text-ink-700 dark:text-[#c8b7b9]">
-              Walk in directly, or call ahead to check that the model, ink bottle, or replacement part you need is in stock.
+              Call, send an enquiry or meet us at our Ganesh Nagar office to discuss your IT requirement.
             </p>
 
             <dl className="mt-8 space-y-6 border-t border-ivory-300 pt-7 dark:border-[#3a2a2c]">
@@ -191,10 +234,10 @@ export function VisitSection() {
 
           <Reveal delay={90} className="editorial-frame border border-ivory-300 bg-white p-6 sm:p-8 lg:col-span-7 dark:border-[#3a2a2c] dark:bg-[#1e1213]">
             <h3 className="font-display text-2xl font-bold tracking-tight text-ink-900 dark:text-ivory-100">
-              Send a quick enquiry
+              Send an enquiry
             </h3>
             <p className="mt-2 text-base text-ink-700 dark:text-[#c8b7b9]">
-              Describe what you need and we will prepare a clean WhatsApp message ready to send straight to the shop.
+              Describe what you need. We will turn it into a WhatsApp message for you to check and send.
             </p>
 
             {preparedMessage ? (
@@ -240,7 +283,29 @@ export function VisitSection() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+              <form
+                method="post"
+                onSubmit={handleSubmit}
+                onPointerDownCapture={noteInteraction}
+                onKeyDownCapture={noteInteraction}
+                onClickCapture={noteInteraction}
+                noValidate
+                className="relative mt-6 space-y-5"
+              >
+                {/* Hidden from people and screen readers. Only bots fill this in. */}
+                <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                  <label htmlFor="enquiry-reference">Leave this field empty</label>
+                  <input
+                    id="enquiry-reference"
+                    name="reference_code"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
+
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -253,17 +318,17 @@ export function VisitSection() {
                       id="enquiry-name"
                       name="name"
                       type="text"
+                      autoComplete="name"
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => { setName(e.target.value); clearError('name'); }}
                       placeholder="e.g. Rajesh Patil"
+                      maxLength={LIMITS.name}
+                      required
                       aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? 'enquiry-name-error' : undefined}
                       className="mt-1.5 w-full border border-ivory-300 bg-ivory-50 px-3.5 py-2.5 text-base text-ink-900 placeholder:text-ink-500/70 focus:border-maroon-700 dark:border-[#423032] dark:bg-[#140d0e] dark:text-ivory-100 dark:placeholder:text-[#8c787a] dark:focus:border-gold-400"
                     />
-                    {errors.name && (
-                      <p className="mt-1.5 text-sm font-medium text-maroon-700 dark:text-gold-400">
-                        {errors.name}
-                      </p>
-                    )}
+                    <FieldError id="enquiry-name" message={errors.name} />
                   </div>
 
                   <div>
@@ -278,18 +343,40 @@ export function VisitSection() {
                       name="phone"
                       type="tel"
                       inputMode="tel"
+                      autoComplete="tel"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => { setPhone(e.target.value); clearError('phone'); }}
                       placeholder="e.g. 98230 00000"
+                      maxLength={LIMITS.phone}
+                      required
                       aria-invalid={Boolean(errors.phone)}
+                      aria-describedby={errors.phone ? 'enquiry-phone-error' : undefined}
                       className="mt-1.5 w-full border border-ivory-300 bg-ivory-50 px-3.5 py-2.5 text-base tabular-nums text-ink-900 placeholder:text-ink-500/70 focus:border-maroon-700 dark:border-[#423032] dark:bg-[#140d0e] dark:text-ivory-100 dark:placeholder:text-[#8c787a] dark:focus:border-gold-400"
                     />
-                    {errors.phone && (
-                      <p className="mt-1.5 text-sm font-medium text-maroon-700 dark:text-gold-400">
-                        {errors.phone}
-                      </p>
-                    )}
+                    <FieldError id="enquiry-phone" message={errors.phone} />
                   </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="enquiry-company"
+                    className="block text-sm font-semibold text-ink-900 dark:text-ivory-100"
+                  >
+                    Company <span className="font-normal text-ink-500 dark:text-[#b5a2a4]">(optional)</span>
+                  </label>
+                  <input
+                    id="enquiry-company"
+                    name="company"
+                    type="text"
+                    autoComplete="organization"
+                    maxLength={LIMITS.company}
+                    aria-invalid={Boolean(errors.company)}
+                    aria-describedby={errors.company ? 'enquiry-company-error' : undefined}
+                    value={company}
+                    onChange={(e) => { setCompany(e.target.value); clearError('company'); }}
+                    className="mt-1.5 w-full border border-ivory-300 bg-ivory-50 px-3.5 py-2.5 text-base text-ink-900 focus:border-maroon-700 dark:border-[#423032] dark:bg-[#140d0e] dark:text-ivory-100 dark:focus:border-gold-400"
+                  />
+                  <FieldError id="enquiry-company" message={errors.company} />
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -304,7 +391,7 @@ export function VisitSection() {
                       id="enquiry-type"
                       name="inquiryType"
                       value={inquiryType}
-                      onChange={(e) => setInquiryType(e.target.value)}
+                      onChange={(e) => { setInquiryType(e.target.value); clearError('inquiryType'); }}
                       className="mt-1.5 w-full border border-ivory-300 bg-ivory-50 px-3.5 py-2.5 text-base text-ink-900 focus:border-maroon-700 dark:border-[#423032] dark:bg-[#140d0e] dark:text-ivory-100 dark:focus:border-gold-400"
                     >
                       {INQUIRY_TYPES.map((option) => (
@@ -313,28 +400,30 @@ export function VisitSection() {
                         </option>
                       ))}
                     </select>
+                    <FieldError id="enquiry-type" message={errors.inquiryType} />
                   </div>
 
                   <div>
                     <label
-                      htmlFor="enquiry-device"
+                      htmlFor="enquiry-team-size"
                       className="block text-sm font-semibold text-ink-900 dark:text-ivory-100"
                     >
-                      Device type
+                      Number of users
                     </label>
                     <select
-                      id="enquiry-device"
-                      name="deviceType"
-                      value={deviceType}
-                      onChange={(e) => setDeviceType(e.target.value)}
+                      id="enquiry-team-size"
+                      name="teamSize"
+                      value={teamSize}
+                      onChange={(e) => { setTeamSize(e.target.value); clearError('teamSize'); }}
                       className="mt-1.5 w-full border border-ivory-300 bg-ivory-50 px-3.5 py-2.5 text-base text-ink-900 focus:border-maroon-700 dark:border-[#423032] dark:bg-[#140d0e] dark:text-ivory-100 dark:focus:border-gold-400"
                     >
-                      {DEVICE_TYPES.map((option) => (
+                      {TEAM_SIZES.map((option) => (
                         <option key={option} value={option}>
                           {option}
                         </option>
                       ))}
                     </select>
+                    <FieldError id="enquiry-team-size" message={errors.teamSize} />
                   </div>
                 </div>
 
@@ -343,29 +432,33 @@ export function VisitSection() {
                     htmlFor="enquiry-details"
                     className="block text-sm font-semibold text-ink-900 dark:text-ivory-100"
                   >
-                    Model, issue, or budget
+                    Your requirement
                   </label>
                   <textarea
                     id="enquiry-details"
                     name="details"
                     rows={4}
                     value={details}
-                    onChange={(e) => setDetails(e.target.value)}
-                    placeholder="Example: Looking for a 512 GB SSD upgrade for an older laptop, or asking about Epson EcoTank printer availability."
+                    onChange={(e) => { setDetails(e.target.value); clearError('details'); }}
+                    placeholder="Example: New plant office with 40 users. Need cabling, Wi-Fi, a server, a firewall and 16 CCTV cameras."
+                    maxLength={LIMITS.details}
+                    required
                     aria-invalid={Boolean(errors.details)}
+                    aria-describedby={errors.details ? 'enquiry-details-error' : undefined}
                     className="mt-1.5 w-full border border-ivory-300 bg-ivory-50 px-3.5 py-2.5 text-base leading-relaxed text-ink-900 placeholder:text-ink-500/70 focus:border-maroon-700 dark:border-[#423032] dark:bg-[#140d0e] dark:text-ivory-100 dark:placeholder:text-[#8c787a] dark:focus:border-gold-400"
                   />
-                  {errors.details && (
-                    <p className="mt-1.5 text-sm font-medium text-maroon-700 dark:text-gold-400">
-                      {errors.details}
-                    </p>
-                  )}
+                  <FieldError id="enquiry-details" message={errors.details} />
                 </div>
+
+                <p role="alert" className="text-sm font-medium text-maroon-700 empty:hidden dark:text-gold-400">
+                  {formError}
+                </p>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
-                    className="btn-sheen inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap bg-maroon-700 px-6 py-3 text-base font-semibold text-ivory-50 transition-colors hover:bg-maroon-600 dark:bg-gold-500 dark:text-maroon-800 dark:hover:bg-gold-400"
+                    disabled={!ready}
+                    className="btn-sheen disabled:opacity-60 inline-flex min-h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap bg-maroon-700 px-6 py-3 text-base font-semibold text-ivory-50 transition-colors hover:bg-maroon-600 dark:bg-gold-500 dark:text-maroon-800 dark:hover:bg-gold-400"
                   >
                     <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>Prepare WhatsApp message</span>
